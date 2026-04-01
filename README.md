@@ -1,184 +1,119 @@
-# 🦌 DeerFlow - 2.0
+# Nexus - AI Agent Harness 运行时平台
 
-DeerFlow (**D**eep **E**xploration and **E**fficient **R**esearch **Flow**) is an open-source **super agent harness** that orchestrates **sub-agents**, **memory**, and **sandboxes** to do almost anything — powered by **extensible skills**.
+Nexus 是一个 **AI Agent Harness 运行时平台**，区别于传统框架需从零搭建，Nexus 提供沙箱执行、三层渐进式压缩、跨会话记忆与子代理编排等开箱即用的基础设施，让 Agent 从"能对话"到"能持续工作"。支持 MCP 工具集成、中间件扩展与技能热插拔，企业可快速构建代码研发、数据分析等垂直场景智能体。
 
-https://github.com/user-attachments/assets/a8bcadc4-e040-4cf2-8fda-dd768b999c18
+## 快速开始
 
-> [!NOTE]
-> **DeerFlow 2.0 is a ground-up rewrite.** It shares no code with v1. If you're looking for the original Deep Research framework, it's maintained on the [`1.x` branch](https://github.com/bytedance/deer-flow/tree/main-1.x) — contributions there are still welcome. Active development has moved to 2.0.
+### 配置
 
-## Offiical Website
-
-Learn more and see **real demos** on our official website.
-
-**[deerflow.tech](https://deerflow.tech/)**
-
----
-
-## Table of Contents
-
-- [Quick Start](#quick-start)
-- [Sandbox Mode](#sandbox-mode)
-- [From Deep Research to Super Agent Harness](#from-deep-research-to-super-agent-harness)
-- [Core Features](#core-features)
-  - [Skills & Tools](#skills--tools)
-  - [Sub-Agents](#sub-agents)
-  - [Sandbox & File System](#sandbox--file-system)
-  - [Context Engineering](#context-engineering)
-  - [Long-Term Memory](#long-term-memory)
-- [Recommended Models](#recommended-models)
-- [Documentation](#documentation)
-- [Contributing](#contributing)
-- [License](#license)
-- [Acknowledgments](#acknowledgments)
-- [Star History](#star-history)
-
-## Quick Start
-
-### Configuration
-
-1. **Clone the DeerFlow repository**
+1. **克隆 Nexus 仓库**
 
    ```bash
-   git clone https://github.com/bytedance/deer-flow.git
-   cd deer-flow
+   git clone [仓库地址]
+   cd [项目目录]
    ```
 
-2. **Generate local configuration files**
+2. **生成本地配置文件**
 
-   From the project root directory (`deer-flow/`), run:
+   从项目根目录运行：
 
    ```bash
    make config
    ```
 
-   This command creates local configuration files based on the provided example templates.
+   此命令根据提供的示例模板创建本地配置文件。
 
-3. **Configure your preferred model(s)**
+3. **配置您首选的模型**
 
-   Edit `config.yaml` and define at least one model:
+   编辑 `config.yaml` 并至少定义一个模型：
 
    ```yaml
    models:
-     - name: gpt-4                       # Internal identifier
-       display_name: GPT-4               # Human-readable name
-       use: langchain_openai:ChatOpenAI  # LangChain class path
-       model: gpt-4                      # Model identifier for API
-       api_key: $OPENAI_API_KEY          # API key (recommended: use env var)
-       max_tokens: 4096                  # Maximum tokens per request
-       temperature: 0.7                  # Sampling temperature
+     - name: gpt-4                       # 内部标识符
+       display_name: GPT-4               # 人类可读名称
+       use: langchain_openai:ChatOpenAI  # LangChain 类路径
+       model: gpt-4                      # API 的模型标识符
+       api_key: $OPENAI_API_KEY          # API 密钥（推荐：使用环境变量）
+       max_tokens: 4096                  # 每个请求的最大 tokens
+       temperature: 0.7                  # 采样温度
    ```
 
-4. **Set API keys for your configured model(s)**
+4. **设置已配置模型的 API 密钥**
 
-   Choose one of the following methods:
+   选择以下方法之一：
 
-- Option A: Edit the `.env` file in the project root (Recommended)
-
+- 选项 A：编辑项目根目录中的 `.env` 文件（推荐）
 
    ```bash
    TAVILY_API_KEY=your-tavily-api-key
    OPENAI_API_KEY=your-openai-api-key
-   # Add other provider keys as needed
+   # 根据需要添加其他提供商密钥
    ```
 
-- Option B: Export environment variables in your shell
+- 选项 B：在 shell 中导出环境变量
 
    ```bash
    export OPENAI_API_KEY=your-openai-api-key
    ```
 
-- Option C: Edit `config.yaml` directly (Not recommended for production)
+- 选项 C：直接编辑 `config.yaml`（不推荐用于生产环境）
 
    ```yaml
    models:
      - name: gpt-4
-       api_key: your-actual-api-key-here  # Replace placeholder
+       api_key: your-actual-api-key-here  # 替换占位符
    ```
 
-### Running the Application
+### 运行应用
 
-#### Option 1: Docker (Recommended)
+#### 选项 1：Docker（推荐）
 
-The fastest way to get started with a consistent environment:
+使用一致环境的最快方法：
 
-1. **Initialize and start**:
+1. **初始化并启动**：
    ```bash
-   make docker-init    # Pull sandbox image (Only once or when image updates)
-   make docker-start   # Start services (auto-detects sandbox mode from config.yaml)
+   make docker-init    # 拉取沙箱镜像（仅一次或镜像更新时）
+   make docker-start   # 启动服务（从 config.yaml 自动检测沙箱模式）
    ```
 
-   `make docker-start` now starts `provisioner` only when `config.yaml` uses provisioner mode (`sandbox.use: src.community.aio_sandbox:AioSandboxProvider` with `provisioner_url`).
+2. **访问**：http://localhost:2026
 
-2. **Access**: http://localhost:2026
+#### 选项 2：本地开发
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for detailed Docker development guide.
+如果您 prefer 在本地运行服务：
 
-#### Option 2: Local Development
-
-If you prefer running services locally:
-
-1. **Check prerequisites**:
+1. **检查先决条件**：
    ```bash
-   make check  # Verifies Node.js 22+, pnpm, uv, nginx
+   make check  # 验证 Node.js 22+、pnpm、uv、nginx
    ```
 
-2. **(Optional) Pre-pull sandbox image**:
+2. **（可选）预拉取沙箱镜像**：
    ```bash
-   # Recommended if using Docker/Container-based sandbox
+   # 如果使用 Docker/基于容器的沙箱，推荐执行
    make setup-sandbox
    ```
 
-3. **Start services**:
+3. **启动服务**：
    ```bash
    make dev
    ```
 
-4. **Access**: http://localhost:2026
+4. **访问**：http://localhost:2026
 
-### Advanced
-#### Sandbox Mode
+## 核心功能
 
-DeerFlow supports multiple sandbox execution modes:
-- **Local Execution** (runs sandbox code directly on the host machine)
-- **Docker Execution** (runs sandbox code in isolated Docker containers)
-- **Docker Execution with Kubernetes** (runs sandbox code in Kubernetes pods via provisioner service)
+### 技能与工具
 
-For Docker development, service startup follows `config.yaml` sandbox mode. In Local/Docker modes, `provisioner` is not started.
+技能是使 Nexus 几乎可以做任何事情的核心。
 
-See the [Sandbox Configuration Guide](backend/docs/CONFIGURATION.md#sandbox) to configure your preferred mode.
+标准 Agent 技能是一个结构化的能力模块 — 一个 Markdown 文件，定义工作流程、最佳实践和对支持资源的引用。Nexus 内置了研究、报告生成、幻灯片创建、网页、图像和视频生成等技能。但真正的力量在于可扩展性：添加您自己的技能，替换内置技能，或将它们组合成复合工作流程。
 
-#### MCP Server
+技能是渐进式加载的 — 仅在任务需要时加载，而不是一次性全部加载。这保持了上下文窗口的精简，使 Nexus 即使在对 token 敏感的模型上也能很好地工作。
 
-DeerFlow supports configurable MCP servers and skills to extend its capabilities.
-See the [MCP Server Guide](backend/docs/MCP_SERVER.md) for detailed instructions.
-
-## From Deep Research to Super Agent Harness
-
-DeerFlow started as a Deep Research framework — and the community ran with it. Since launch, developers have pushed it far beyond research: building data pipelines, generating slide decks, spinning up dashboards, automating content workflows. Things we never anticipated.
-
-That told us something important: DeerFlow wasn't just a research tool. It was a **harness** — a runtime that gives agents the infrastructure to actually get work done.
-
-So we rebuilt it from scratch.
-
-DeerFlow 2.0 is no longer a framework you wire together. It's a super agent harness — batteries included, fully extensible. Built on LangGraph and LangChain, it ships with everything an agent needs out of the box: a filesystem, memory, skills, sandboxed execution, and the ability to plan and spawn sub-agents for complex, multi-step tasks.
-
-Use it as-is. Or tear it apart and make it yours.
-
-## Core Features
-
-### Skills & Tools
-
-Skills are what make DeerFlow do *almost anything*.
-
-A standard Agent Skill is a structured capability module — a Markdown file that defines a workflow, best practices, and references to supporting resources. DeerFlow ships with built-in skills for research, report generation, slide creation, web pages, image and video generation, and more. But the real power is extensibility: add your own skills, replace the built-in ones, or combine them into compound workflows.
-
-Skills are loaded progressively — only when the task needs them, not all at once. This keeps the context window lean and makes DeerFlow work well even with token-sensitive models.
-
-Tools follow the same philosophy. DeerFlow comes with a core toolset — web search, web fetch, file operations, bash execution — and supports custom tools via MCP servers and Python functions. Swap anything. Add anything.
+工具遵循相同的理念。Nexus 配备了核心工具集 — 网络搜索、网络获取、文件操作、bash 执行 — 并通过 MCP 服务器和 Python 函数支持自定义工具。可以替换任何东西，添加任何东西。
 
 ```
-# Paths inside the sandbox container
+# 沙箱容器内的路径
 /mnt/skills/public
 ├── research/SKILL.md
 ├── report-generation/SKILL.md
@@ -187,91 +122,85 @@ Tools follow the same philosophy. DeerFlow comes with a core toolset — web sea
 └── image-generation/SKILL.md
 
 /mnt/skills/custom
-└── your-custom-skill/SKILL.md      ← yours
+└── your-custom-skill/SKILL.md      ← 您的自定义技能
 ```
 
-### Sub-Agents
+### 子代理
 
-Complex tasks rarely fit in a single pass. DeerFlow decomposes them.
+复杂任务很少能一次性完成。Nexus 会将它们分解。
 
-The lead agent can spawn sub-agents on the fly — each with its own scoped context, tools, and termination conditions. Sub-agents run in parallel when possible, report back structured results, and the lead agent synthesizes everything into a coherent output.
+主导代理可以动态生成子代理 — 每个子代理都有自己的作用域上下文、工具和终止条件。子代理在可能的情况下并行运行，报告结构化结果，主导代理将所有内容合成为连贯的输出。
 
-This is how DeerFlow handles tasks that take minutes to hours: a research task might fan out into a dozen sub-agents, each exploring a different angle, then converge into a single report — or a website — or a slide deck with generated visuals. One harness, many hands.
+这就是 Nexus 处理需要数分钟到数小时的任务的方式：一个研究任务可能会扩展为十几个子代理，每个子代理探索不同的角度，然后收敛为单个报告 — 或网站 — 或带有生成视觉效果的幻灯片。一个运行时平台，多个执行能力。
 
-### Sandbox & File System
+### 沙箱与文件系统
 
-DeerFlow doesn't just *talk* about doing things. It has its own computer.
+Nexus 不仅仅是谈论做事。它有自己的执行环境。
 
-Each task runs inside an isolated Docker container with a full filesystem — skills, workspace, uploads, outputs. The agent reads, writes, and edits files. It executes bash commands and codes. It views images. All sandboxed, all auditable, zero contamination between sessions.
+每个任务都在一个隔离的 Docker 容器中运行，该容器具有完整的文件系统 — 技能、工作区、上传、输出。代理读取、写入和编辑文件。它执行 bash 命令和代码。它查看图像。所有内容都在沙箱中，可审计，会话之间零污染。
 
-This is the difference between a chatbot with tool access and an agent with an actual execution environment.
+这就是具有工具访问权限的聊天机器人与具有实际执行环境的代理之间的区别。
 
 ```
-# Paths inside the sandbox container
+# 沙箱容器内的路径
 /mnt/user-data/
-├── uploads/          ← your files
-├── workspace/        ← agents' working directory
-└── outputs/          ← final deliverables
+├── uploads/          ← 您的文件
+├── workspace/        ← 代理的工作目录
+└── outputs/          ← 最终成果
 ```
 
-### Context Engineering
+### 上下文工程
 
-**Isolated Sub-Agent Context**: Each sub-agent runs in its own isolated context. This means that the sub-agent will not be able to see the context of the main agent or other sub-agents. This is important to ensure that the sub-agent is able to focus on the task at hand and not be distracted by the context of the main agent or other sub-agents.
+**隔离的子代理上下文**：每个子代理在自己隔离的上下文中运行。这意味着子代理将无法看到主导代理或其他子代理的上下文。这对于确保子代理能够专注于手头的任务而不被主导代理或其他子代理的上下文分散注意力非常重要。
 
-**Summarization**: Within a session, DeerFlow manages context aggressively — summarizing completed sub-tasks, offloading intermediate results to the filesystem, compressing what's no longer immediately relevant. This lets it stay sharp across long, multi-step tasks without blowing the context window.
+**摘要**：在会话中，Nexus 积极管理上下文 — 总结完成的子任务，将中间结果卸载到文件系统，压缩不再立即相关的内容。这让它在长时间、多步骤的任务中保持敏锐，而不会超出上下文窗口。
 
-### Long-Term Memory
+### 跨会话记忆
 
-Most agents forget everything the moment a conversation ends. DeerFlow remembers.
+大多数代理在对话结束的那一刻就会忘记一切。Nexus 会记住。
 
-Across sessions, DeerFlow builds a persistent memory of your profile, preferences, and accumulated knowledge. The more you use it, the better it knows you — your writing style, your technical stack, your recurring workflows. Memory is stored locally and stays under your control.
+跨会话，Nexus 构建关于您的个人资料、偏好和积累知识的持久记忆。您使用它的次数越多，它对您的了解就越多 — 您的写作风格、您的技术栈、您的重复工作流程。记忆存储在本地，由您控制。
 
-## Recommended Models
+### 三层渐进式压缩
 
-DeerFlow is model-agnostic — it works with any LLM that implements the OpenAI-compatible API. That said, it performs best with models that support:
+Nexus 实现了三层上下文压缩机制：
+- **微压缩**：实时压缩工具执行结果，用简洁占位符替换冗长输出
+- **自动压缩**：当上下文 token 数超过阈值时触发，生成结构化摘要
+- **主动压缩**：模型可自主触发压缩，在开始新任务前清理上下文
 
-- **Long context windows** (100k+ tokens) for deep research and multi-step tasks
-- **Reasoning capabilities** for adaptive planning and complex decomposition
-- **Multimodal inputs** for image understanding and video comprehension
-- **Strong tool-use** for reliable function calling and structured outputs
+这种机制有效控制了 token 消耗，降低了 API 调用成本，同时保持了关键信息的完整性。
 
-## Documentation
+## 推荐模型
 
-- [Contributing Guide](CONTRIBUTING.md) - Development environment setup and workflow
-- [Configuration Guide](backend/docs/CONFIGURATION.md) - Setup and configuration instructions
-- [Architecture Overview](backend/CLAUDE.md) - Technical architecture details
-- [Backend Architecture](backend/README.md) - Backend architecture and API reference
+Nexus 是模型无关的 — 它可以与任何实现 OpenAI 兼容 API 的 LLM 一起工作。也就是说，它在支持以下功能的模型上表现最佳：
 
-## Contributing
+- **长上下文窗口**（100k+ tokens）用于深度研究和多步骤任务
+- **推理能力**用于自适应规划和复杂分解
+- **多模态输入**用于图像理解和视频理解
+- **强大的工具使用**用于可靠的函数调用和结构化输出
 
-We welcome contributions! Please see [CONTRIBUTING.md](CONTRIBUTING.md) for development setup, workflow, and guidelines.
+## 文档
 
-Regression coverage includes Docker sandbox mode detection and provisioner kubeconfig-path handling tests in `backend/tests/`.
+- [贡献指南](CONTRIBUTING.md) - 开发环境设置和工作流程
+- [配置指南](backend/docs/CONFIGURATION.md) - 设置和配置说明
+- [架构概述](backend/CLAUDE.md) - 技术架构细节
+- [后端架构](backend/README.md) - 后端架构和 API 参考
 
-## License
+## 贡献
 
-This project is open source and available under the [MIT License](./LICENSE).
+我们欢迎贡献！请参阅 [CONTRIBUTING.md](CONTRIBUTING.md) 了解开发设置、工作流程和指南。
 
-## Acknowledgments
+## 许可证
 
-DeerFlow is built upon the incredible work of the open-source community. We are deeply grateful to all the projects and contributors whose efforts have made DeerFlow possible. Truly, we stand on the shoulders of giants.
+本项目是开源的，可在 [MIT 许可证](./LICENSE) 下使用。
 
-We would like to extend our sincere appreciation to the following projects for their invaluable contributions:
+## 鸣谢
 
-- **[LangChain](https://github.com/langchain-ai/langchain)**: Their exceptional framework powers our LLM interactions and chains, enabling seamless integration and functionality.
-- **[LangGraph](https://github.com/langchain-ai/langgraph)**: Their innovative approach to multi-agent orchestration has been instrumental in enabling DeerFlow's sophisticated workflows.
+Nexus 建立在开源社区的令人难以置信的工作之上。我们对所有项目和贡献者深表感谢，他们的努力使 Nexus 成为可能。确实，我们站在巨人的肩膀上。
 
-These projects exemplify the transformative power of open-source collaboration, and we are proud to build upon their foundations.
+我们要向以下项目致以诚挚的感谢，感谢它们的宝贵贡献：
 
-### Key Contributors
+- **[LangChain](https://github.com/langchain-ai/langchain)**：他们出色的框架为我们的 LLM 交互和链提供动力，实现了无缝集成和功能。
+- **[LangGraph](https://github.com/langchain-ai/langgraph)**：他们对多代理编排的创新方法在实现 Nexus 复杂工作流程方面发挥了重要作用。
 
-A heartfelt thank you goes out to the core authors of `DeerFlow`, whose vision, passion, and dedication have brought this project to life:
-
-- **[Daniel Walnut](https://github.com/hetaoBackend/)**
-- **[Henry Li](https://github.com/magiccube/)**
-
-Your unwavering commitment and expertise have been the driving force behind DeerFlow's success. We are honored to have you at the helm of this journey.
-
-## Star History
-
-[![Star History Chart](https://api.star-history.com/svg?repos=bytedance/deer-flow&type=Date)](https://star-history.com/#bytedance/deer-flow&Date)
+这些项目体现了开源协作的变革力量，我们很自豪能够在它们的基础上构建。
