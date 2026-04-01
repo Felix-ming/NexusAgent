@@ -1,9 +1,9 @@
-# DeerFlow - Unified Development Environment
+# Nexus Agent - Unified Development Environment
 
 .PHONY: help config check install dev stop clean docker-init docker-start docker-stop docker-logs docker-logs-frontend docker-logs-gateway
 
 help:
-	@echo "DeerFlow Development Commands:"
+	@echo "Nexus Agent Development Commands:"
 	@echo "  make check           - Check if all required tools are installed"
 	@echo "  make install         - Install all dependencies (frontend + backend)"
 	@echo "  make setup-sandbox   - Pre-pull sandbox container image (recommended)"
@@ -153,11 +153,11 @@ dev:
 	@-nginx -c $(PWD)/docker/nginx/nginx.local.conf -p $(PWD) -s quit 2>/dev/null || true
 	@sleep 1
 	@-pkill -9 nginx 2>/dev/null || true
-	@-./scripts/cleanup-containers.sh deer-flow-sandbox 2>/dev/null || true
+	@-./scripts/cleanup-containers.sh nexus-sandbox 2>/dev/null || true
 	@sleep 1
 	@echo ""
 	@echo "=========================================="
-	@echo "  Starting DeerFlow Development Server"
+	@echo "  Starting Nexus Agent Development Server"
 	@echo "=========================================="
 	@echo ""
 	@echo "Services starting up..."
@@ -204,7 +204,7 @@ dev:
 	echo "✓ Nginx started on localhost:2026"; \
 	echo ""; \
 	echo "=========================================="; \
-	echo "  DeerFlow is ready!"; \
+	@echo "  Nexus Agent is ready!"; \
 	echo "=========================================="; \
 	echo ""; \
 	echo "  🌐 Application: http://localhost:2026"; \
@@ -231,7 +231,7 @@ stop:
 	@sleep 1
 	@-pkill -9 nginx 2>/dev/null || true
 	@echo "Cleaning up sandbox containers..."
-	@-./scripts/cleanup-containers.sh deer-flow-sandbox 2>/dev/null || true
+	@-./scripts/cleanup-containers.sh nexus-sandbox 2>/dev/null || true
 	@echo "✓ All services stopped"
 
 # Clean up

@@ -1,7 +1,7 @@
 [project]
-name = "deer-flow"
+name = "nexus-agent"
 version = "0.1.0"
-description = "LangGraph-based AI agent system with sandbox execution capabilities"
+description = "Nexus Agent: AI Agent Harness runtime platform with sandbox execution capabilities"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
