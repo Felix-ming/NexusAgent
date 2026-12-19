@@ -50,11 +50,11 @@ def create_app() -> FastAPI:
     """
 
     app = FastAPI(
-        title="DeerFlow API Gateway",
+        title="NexusAgent API Gateway",
         description="""
-## DeerFlow API Gateway
+## NexusAgent API Gateway
 
-API Gateway for DeerFlow - A LangGraph-based AI agent backend with sandbox execution capabilities.
+API Gateway for NexusAgent - A LangGraph-based AI agent backend with sandbox execution capabilities.
 
 ### Features
 
@@ -135,7 +135,7 @@ This gateway provides custom endpoints for models, MCP configuration, skills, an
         Returns:
             Service health status information.
         """
-        return {"status": "healthy", "service": "deer-flow-gateway"}
+        return {"status": "healthy", "service": "nexus-agent-gateway"}
 
     return app
 

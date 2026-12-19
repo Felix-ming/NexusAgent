@@ -1,4 +1,4 @@
-# DeerFlow 记忆层优化方案
+# NexusAgent 记忆层优化方案
 
 **版本**: 1.0
 **日期**: 2026-03-20
@@ -232,7 +232,7 @@ from datetime import datetime
 from typing import Any
 
 class PersistentMemoryQueue:
-    def __init__(self, db_path: str = ".deer-flow/memory_queue.db"):
+    def __init__(self, db_path: str = ".nexus-agent/memory_queue.db"):
         self.db_path = Path(db_path)
         self._init_db()
 
@@ -481,7 +481,7 @@ class MemoryQualityEvaluator:
 
 **数据结构变更**:
 ```
-.deer-flow/
+.nexus-agent/
 ├── memory/
 │   ├── users/
 │   │   ├── user_001/
@@ -581,11 +581,11 @@ def after_agent(self, state, runtime):
         "episodes": [  # 新增: 结构化事件
             {
                 "id": "ep_001",
-                "summary": "用户完成了 DeerFlow 项目的记忆系统重构",
+                "summary": "用户完成了 NexusAgent 项目的记忆系统重构",
                 "timestamp": "2026-03-20T10:00:00Z",
                 "thread_id": "thread-123",
                 "importance": 0.8,  # 重要性评分
-                "entities": ["DeerFlow", "记忆系统", "重构"]  # 相关实体
+                "entities": ["NexusAgent", "记忆系统", "重构"]  # 相关实体
             }
         ]
     },
@@ -697,7 +697,7 @@ import uuid
 class VectorMemoryStore:
     """向量化的记忆存储"""
 
-    def __init__(self, persist_dir: str = ".deer-flow/chroma"):
+    def __init__(self, persist_dir: str = ".nexus-agent/chroma"):
         self.client = Client(Settings(
             persist_directory=persist_dir,
             is_persistent=True
@@ -967,10 +967,10 @@ def update_memory_safely(user_id: str, messages: list) -> bool:
 memory:
   enabled: true
   injection_enabled: true
-  storage_path: ".deer-flow/memory"
+  storage_path: ".nexus-agent/memory"
 
   # Phase 1 新增
-  queue_db_path: ".deer-flow/memory_queue.db"
+  queue_db_path: ".nexus-agent/memory_queue.db"
   max_retries: 3
   retry_delay_seconds: 60
   quality_check_interval_hours: 24
@@ -982,7 +982,7 @@ memory:
   # Phase 3 新增
   vector_store:
     type: "chroma"  # chroma | qdrant
-    persist_dir: ".deer-flow/chroma"
+    persist_dir: ".nexus-agent/chroma"
   embedding:
     model: "text-embedding-3-small"
   distributed_lock:
@@ -1020,8 +1020,8 @@ import shutil
 from pathlib import Path
 
 def migrate():
-    old_file = Path(".deer-flow/memory.json")
-    new_dir = Path(".deer-flow/memory/users/default")
+    old_file = Path(".nexus-agent/memory.json")
+    new_dir = Path(".nexus-agent/memory/users/default")
 
     if not old_file.exists():
         print("No memory file to migrate")

@@ -6,7 +6,7 @@ Accepted
 
 ## Context
 
-DeerFlow is a single-user AI assistant that maintains persistent memory across conversations. The memory system extracts facts from conversations and stores them for future personalization.
+NexusAgent is a single-user AI assistant that maintains persistent memory across conversations. The memory system extracts facts from conversations and stores them for future personalization.
 
 ### The Problem
 
@@ -32,7 +32,7 @@ Without a decay mechanism, all facts are retained indefinitely until hitting the
 
 ## Decision
 
-Implement a **three-tier decay model** based on Ebbinghaus forgetting curve, adapted for DeerFlow's lightweight single-user JSON architecture.
+Implement a **three-tier decay model** based on Ebbinghaus forgetting curve, adapted for NexusAgent's lightweight single-user JSON architecture.
 
 ### Three Fact Types
 
@@ -122,7 +122,7 @@ def classify_fact(fact) -> str:
 - Overkill for single-user, <1000 facts
 - Doesn't solve expiry problem
 
-**Decision**: Rejected. JSON file is sufficient for DeerFlow's scale.
+**Decision**: Rejected. JSON file is sufficient for NexusAgent's scale.
 
 ### 2. LLM-Based Expiry Judgment
 

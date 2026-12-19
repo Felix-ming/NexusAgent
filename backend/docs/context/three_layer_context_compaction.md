@@ -139,7 +139,7 @@ Before:
 backend/.transcripts/transcript_1709876543.jsonl  ← Global, hard to manage
 
 After:
-backend/.deer-flow/threads/{thread_id}/transcripts/transcript_1709876543.jsonl
+backend/.nexus-agent/threads/{thread_id}/transcripts/transcript_1709876543.jsonl
 ```
 
 ### Risk 4: No Scene-Aware Compression
@@ -371,7 +371,7 @@ Before (50,000+ tokens):
 After (~2,000 tokens):
 ┌─────────────────────────────────────────────────┐
 │ HumanMessage: "[Compressed. Transcript:         │
-│   .deer-flow/threads/abc123/transcripts/...     │
+│   .nexus-agent/threads/abc123/transcripts/...     │
 │                                                 │
 │   Summary:                                      │
 │   1. Built REST API with Flask                  │
@@ -422,7 +422,7 @@ async def auto_compact(messages: list, state: ThreadState, config: CompactConfig
 
 def _save_transcript(self, messages: list, thread_id: str) -> Path:
     """Save transcript to thread directory."""
-    transcript_dir = get_paths().base_dir / ".deer-flow" / "threads" / thread_id / "transcripts"
+    transcript_dir = get_paths().base_dir / ".nexus-agent" / "threads" / thread_id / "transcripts"
     transcript_dir.mkdir(parents=True, exist_ok=True)
 
     timestamp = int(time.time())
@@ -605,7 +605,7 @@ backend/
 ├── tests/
 │   ├── test_micro_compact.py         # [NEW] Layer 1 tests
 │   └── test_auto_compact.py          # [NEW] Layer 2 tests
-└── .deer-flow/
+└── .nexus-agent/
     └── threads/
         └── {thread_id}/
             └── transcripts/          # [NEW] Thread-local transcript storage
@@ -785,4 +785,4 @@ class TestThreeLayerIntegration:
 - [LangChain Summarization Middleware](https://docs.langchain.com/oss/python/langchain/middleware/built-in#summarization)
 - [Ebbinghaus Forgetting Curve](https://en.wikipedia.org/wiki/Forgetting_curve) - Theoretical basis for memory decay
 - [Anthropic Context Windows](https://docs.anthropic.com/claude/docs/context-windows) - Understanding token limits
-- [DeerFlow Memory System](../memory_retrieval_optimization.md) - Scene detection and retrieval
+- [NexusAgent Memory System](../memory_retrieval_optimization.md) - Scene detection and retrieval

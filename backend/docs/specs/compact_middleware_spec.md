@@ -11,7 +11,7 @@
 
 ### 1.1 背景
 
-当前 DeerFlow 使用 LangChain 的 `SummarizationMiddleware` 实现上下文压缩，存在以下问题：
+当前 NexusAgent 使用 LangChain 的 `SummarizationMiddleware` 实现上下文压缩，存在以下问题：
 
 1. **单层压缩**：只在达到阈值时触发，无法处理中间过程的 token 增长
 2. **工具返回过长**：`tool_result` 往往包含大量输出，占用大量 token

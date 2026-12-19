@@ -1,4 +1,4 @@
-# DeerFlow 项目简历亮点
+# NexusAgent 项目简历亮点
 
 > 项目：基于 LangGraph 的 AI Super Agent 框架
 > 技术栈：Python / LangGraph / FastAPI / Docker / Kubernetes / MCP
@@ -114,7 +114,7 @@ middlewares = [
 ### 版本 A：详细版（适合技术简历）
 
 ```
-DeerFlow - 基于 LangGraph 的 AI Super Agent 框架
+NexusAgent - 基于 LangGraph 的 AI Super Agent 框架
 
 技术栈：Python / LangGraph / FastAPI / Docker / Kubernetes / MCP
 
@@ -149,7 +149,7 @@ DeerFlow - 基于 LangGraph 的 AI Super Agent 框架
 ### 版本 B：精简版（适合一页简历）
 
 ```
-DeerFlow - AI Super Agent 框架
+NexusAgent - AI Super Agent 框架
 ────────────────────────────────────────────────────────────
 • 并发子代理引擎：双层线程池 + SSE 实时推送 + 中间件强制限流
 • K8s 沙箱隔离：Provider Pattern + 三层缓存 + 虚拟路径系统

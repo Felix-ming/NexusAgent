@@ -9,7 +9,7 @@ This module implements the MemoryDecayEngine which handles:
 Design reference:
 - Mem0: recall reinforcement
 - Zep: fact invalidation / expiry
-Adapted for DeerFlow's lightweight single-user JSON architecture.
+Adapted for NexusAgent's lightweight single-user JSON architecture.
 """
 
 import math

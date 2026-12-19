@@ -1,7 +1,7 @@
 # 沙箱机制学习笔记
 
 > 学习日期：2026-03-17
-> 学习来源：DeerFlow 项目 Day 6
+> 学习来源：NexusAgent 项目 Day 6
 
 ---
 
@@ -59,10 +59,10 @@ Agent 看到的路径 vs 实际物理路径：
 
 | 虚拟路径（Agent 视角） | 物理路径（实际位置） |
 |------------------------|----------------------|
-| `/mnt/user-data/workspace/` | `.deer-flow/threads/{thread_id}/user-data/workspace/` |
-| `/mnt/user-data/uploads/` | `.deer-flow/threads/{thread_id}/user-data/uploads/` |
-| `/mnt/user-data/outputs/` | `.deer-flow/threads/{thread_id}/user-data/outputs/` |
-| `/mnt/skills/` | `deer-flow/skills/` |
+| `/mnt/user-data/workspace/` | `.nexus-agent/threads/{thread_id}/user-data/workspace/` |
+| `/mnt/user-data/uploads/` | `.nexus-agent/threads/{thread_id}/user-data/uploads/` |
+| `/mnt/user-data/outputs/` | `.nexus-agent/threads/{thread_id}/user-data/outputs/` |
+| `/mnt/skills/` | `nexus-agent/skills/` |
 
 **路径转换函数** (`tools.py`)：
 
@@ -119,7 +119,7 @@ def bash_tool(runtime, description, command):
 ## 四、目录结构
 
 ```
-.deer-flow/
+.nexus-agent/
 ├── memory.json                              # 记忆存储
 └── threads/
     └── {thread_id}/                         # 每个会话独立
